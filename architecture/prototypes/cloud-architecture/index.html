@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gorilla Cloud & AI Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+          sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        },
+        colors: {
+          ink: {
+            900: '#100D0A',
+            800: '#16120E',
+            700: '#1F1A15',
+            600: '#2A231D',
+            500: '#3A3128',
+            400: '#5A4E42',
+          },
+          bone: {
+            50: '#FAF6EC',
+            100: '#F5EEDF',
+            200: '#E9E0CD',
+            300: '#C9BEA8',
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root {
+    --accent: #7CC242;       /* Gorilla green — Agent, AI */
+    --accent-2: #B7E25A;
+    --warm:   #F5C44A;       /* warm gold — data layer */
+    --coral:  #E8845E;       /* coral — real-time, streaming */
+    --ice:    #6FD7E8;       /* ice — edge */
+    --orchid: #C285E8;       /* orchid — integrations */
+  }
+  html, body { background: #16120E; color: #F5EEDF; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.015em; font-variation-settings: "opsz" 32, "wght" 700; }
+  .font-display-tight { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.03em; font-variation-settings: "opsz" 96, "wght" 700; }
+  .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .text-accent { color: var(--accent); }
+  .bg-accent  { background-color: var(--accent); }
+  .border-accent { border-color: var(--accent); }
+  .text-warm  { color: var(--warm); }
+  .bg-warm    { background-color: var(--warm); }
+  .text-coral { color: var(--coral); }
+  .bg-coral   { background-color: var(--coral); }
+  .text-ice   { color: var(--ice); }
+  .bg-ice     { background-color: var(--ice); }
+  .text-orchid { color: var(--orchid); }
+  .bg-orchid   { background-color: var(--orchid); }
+  .grain {
+    background-image:
+      radial-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+      radial-gradient(rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+  }
+  .hero-glow {
+    background:
+      radial-gradient(60% 50% at 25% 30%, rgba(124,194,66,0.18), transparent 70%),
+      radial-gradient(50% 60% at 80% 70%, rgba(111,215,232,0.10), transparent 70%);
+  }
+  .soft-card { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)); border: 1px solid rgba(255,255,255,0.07); }
+  .layer-card-green  { background: linear-gradient(180deg, rgba(124,194,66,0.10), rgba(124,194,66,0.025)); border: 1px solid rgba(124,194,66,0.30); }
+  .layer-card-ice    { background: linear-gradient(180deg, rgba(111,215,232,0.10), rgba(111,215,232,0.025)); border: 1px solid rgba(111,215,232,0.30); }
+  .layer-card-warm   { background: linear-gradient(180deg, rgba(245,196,74,0.10), rgba(245,196,74,0.025)); border: 1px solid rgba(245,196,74,0.30); }
+  .layer-card-coral  { background: linear-gradient(180deg, rgba(232,132,94,0.10), rgba(232,132,94,0.025)); border: 1px solid rgba(232,132,94,0.30); }
+  .layer-card-orchid { background: linear-gradient(180deg, rgba(194,133,232,0.10), rgba(194,133,232,0.025)); border: 1px solid rgba(194,133,232,0.30); }
+  .layer-card-bone   { background: linear-gradient(180deg, rgba(245,238,223,0.06), rgba(245,238,223,0.015)); border: 1px solid rgba(245,238,223,0.20); }
+  .agent-glow { animation: agentGlow 2.4s ease-in-out infinite; }
+  @keyframes agentGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(124,194,66,0.55); }
+    50% { box-shadow: 0 0 0 6px rgba(124,194,66,0); }
+  }
+  .pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+  .flow-dash { stroke-dasharray: 4 4; animation: flowDash 1.4s linear infinite; }
+  @keyframes flowDash { to { stroke-dashoffset: -16; } }
+  .scroll-hide::-webkit-scrollbar { display: none; }
+  .scroll-hide { scrollbar-width: none; }
+</style>
+</head>
+<body class="bg-ink-800 text-bone-100">
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="architecture.jsx"></script>
+</body>
+</html>

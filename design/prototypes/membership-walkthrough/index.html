@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gorilla Bow — Membership Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+          sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          ink: {
+            900: '#100D0A',
+            800: '#16120E',
+            700: '#1F1A15',
+            600: '#2A231D',
+            500: '#3A3128',
+            400: '#5A4E42',
+          },
+          bone: {
+            50: '#FAF6EC',
+            100: '#F5EEDF',
+            200: '#E9E0CD',
+            300: '#C9BEA8',
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root {
+    --accent: #7CC242;       /* Gorilla green */
+    --accent-2: #B7E25A;
+    --warm:   #F5C44A;       /* warm gold */
+    --coral:  #E8845E;       /* soft coral */
+  }
+  html, body { background: #16120E; color: #F5EEDF; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.015em; font-variation-settings: "opsz" 32, "wght" 700; }
+  .font-display-tight { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.03em; font-variation-settings: "opsz" 96, "wght" 700; }
+  .tracking-mega { letter-spacing: 0.02em; }
+  .text-accent { color: var(--accent); }
+  .bg-accent { background-color: var(--accent); }
+  .border-accent { border-color: var(--accent); }
+  .ring-accent { --tw-ring-color: var(--accent); }
+  .text-warm { color: var(--warm); }
+  .bg-warm { background-color: var(--warm); }
+  .text-coral { color: var(--coral); }
+  .bg-coral { background-color: var(--coral); }
+  .grain {
+    background-image:
+      radial-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+      radial-gradient(rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+  }
+  .stripe-placeholder {
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.05) 0 8px,
+      rgba(255,255,255,0.02) 8px 16px
+    );
+  }
+  .hero-glow {
+    background:
+      radial-gradient(60% 50% at 25% 30%, rgba(124,194,66,0.18), transparent 70%),
+      radial-gradient(50% 60% at 80% 70%, rgba(245,196,74,0.10), transparent 70%);
+  }
+  .phone-shadow {
+    box-shadow:
+      0 60px 120px -40px rgba(0,0,0,0.8),
+      0 30px 60px -30px rgba(124,194,66,0.18),
+      inset 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  /* Friendly portrait placeholders — warm gradient blobs */
+  .portrait { position: relative; overflow: hidden; }
+  .portrait::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 50% at 30% 30%, rgba(255,255,255,0.18), transparent 60%),
+      radial-gradient(50% 50% at 70% 70%, rgba(0,0,0,0.25), transparent 70%);
+  }
+  .portrait-Mara   { background: linear-gradient(135deg, #E8845E, #B85A3C); }
+  .portrait-Devon  { background: linear-gradient(135deg, #7CC242, #4F8A22); }
+  .portrait-Priya  { background: linear-gradient(135deg, #F5C44A, #C48E1E); }
+  .portrait-Wes    { background: linear-gradient(135deg, #6B7CC2, #3D4F9A); }
+  .portrait-Jordan { background: linear-gradient(135deg, #C26B96, #8A3C68); }
+  .scroll-hide::-webkit-scrollbar { display: none; }
+  .scroll-hide { scrollbar-width: none; }
+  /* phone screen transitions */
+  .screen-enter { opacity: 0; transform: translateY(6px); }
+  .screen-enter-active { opacity: 1; transform: translateY(0); transition: opacity 240ms ease, transform 240ms ease; }
+  .marquee { animation: marquee 38s linear infinite; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+  .confetti-dot { animation: confetti 1400ms ease-out forwards; }
+  @keyframes confetti {
+    0% { transform: translate(0,0) rotate(0); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(360deg); opacity: 0; }
+  }
+  .ring-progress { transform: rotate(-90deg); transform-origin: center; }
+  .phone-scroll { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent; }
+  .phone-scroll::-webkit-scrollbar { width: 3px; }
+  .phone-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+  .typewriter::after { content: '▌'; opacity: 0.6; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .soft-card { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)); border: 1px solid rgba(255,255,255,0.07); }
+  /* Gorilla Agent — AI presence visual treatment */
+  .agent-glow { animation: agentGlow 2.4s ease-in-out infinite; }
+  @keyframes agentGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(124,194,66,0.55); }
+    50% { box-shadow: 0 0 0 6px rgba(124,194,66,0); }
+  }
+  .agent-shimmer {
+    background-image: linear-gradient(110deg, transparent 0%, rgba(124,194,66,0) 40%, rgba(124,194,66,0.32) 50%, rgba(124,194,66,0) 60%, transparent 100%);
+    background-size: 220% 100%;
+    animation: agentShimmer 3.4s linear infinite;
+  }
+  @keyframes agentShimmer {
+    from { background-position: 220% 0; }
+    to { background-position: -220% 0; }
+  }
+  .agent-scan {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(180deg, transparent 0%, rgba(124,194,66,0.18) 50%, transparent 100%);
+    background-size: 100% 36%;
+    background-repeat: no-repeat;
+    animation: agentScan 2.6s ease-in-out infinite;
+  }
+  @keyframes agentScan {
+    0%   { background-position: 0 -40%; }
+    100% { background-position: 0 140%; }
+  }
+  .joint-pulse { animation: jointPulse 1.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes jointPulse { 0%,100% { opacity:1; transform: scale(1);} 50% { opacity:0.55; transform: scale(0.7);} }
+</style>
+</head>
+<body class="bg-ink-800 text-bone-100">
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="screens.jsx"></script>
+  <script type="text/babel" src="phone.jsx"></script>
+  <script type="text/babel" src="sections.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>

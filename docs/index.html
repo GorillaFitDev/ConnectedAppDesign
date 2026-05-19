@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gorilla Membership Platform · Concept Hub</title>
+<meta name="description" content="The Gorilla Membership Platform concept — app walkthrough and AWS cloud & AI architecture."/>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --accent: #7CC242; --warm: #F5C44A; }
+  html, body { background: #16120E; color: #F5EEDF; font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.015em; font-variation-settings: "opsz" 32, "wght" 700; }
+  .font-display-tight { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.03em; font-variation-settings: "opsz" 96, "wght" 700; }
+  .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .hero-glow {
+    background:
+      radial-gradient(60% 50% at 25% 30%, rgba(124,194,66,0.18), transparent 70%),
+      radial-gradient(50% 60% at 80% 70%, rgba(245,196,74,0.10), transparent 70%);
+  }
+  .grain {
+    background-image:
+      radial-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+      radial-gradient(rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+  }
+  .pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+  @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+  .text-accent { color: var(--accent); } .bg-accent { background-color: var(--accent); } .border-accent { border-color: var(--accent); }
+  .text-warm   { color: var(--warm);   } .bg-warm   { background-color: var(--warm);   }
+  .text-bone   { color: #F5EEDF; }
+  .card { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)); border: 1px solid rgba(255,255,255,0.08); transition: border-color 200ms ease, background 200ms ease, transform 200ms ease; }
+  .card:hover { border-color: rgba(124,194,66,0.45); background: linear-gradient(180deg, rgba(124,194,66,0.08), rgba(124,194,66,0.02)); transform: translateY(-2px); }
+  .agent-glow { animation: agentGlow 2.4s ease-in-out infinite; }
+  @keyframes agentGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(124,194,66,0.55); } 50% { box-shadow: 0 0 0 6px rgba(124,194,66,0); } }
+</style>
+</head>
+<body class="min-h-screen relative overflow-hidden">
+  <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+  <div class="absolute inset-0 grain pointer-events-none"></div>
+
+  <div class="relative max-w-5xl mx-auto px-6 py-16 md:py-24">
+    <!-- Wordmark -->
+    <div class="flex items-center gap-2.5 select-none">
+      <div class="w-10 h-10 rounded-xl grid place-items-center bg-bone text-[#100D0A] agent-glow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+      </div>
+      <div class="leading-none">
+        <div class="font-display text-xl" style='font-variation-settings: "opsz" 24, "wght" 700'>Gorilla</div>
+        <div class="text-[10px] mt-1" style="color: rgba(245,238,223,0.55)">Membership platform · concept hub</div>
+      </div>
+    </div>
+
+    <!-- Pill -->
+    <div class="inline-flex items-center gap-2 text-[11px] text-accent font-semibold mt-10 px-3 py-1 rounded-full" style="background: rgba(124,194,66,0.10); border: 1px solid rgba(124,194,66,0.30);">
+      <span class="w-1.5 h-1.5 rounded-full bg-accent pulse-dot"></span>
+      Stakeholder briefing · May 2026
+    </div>
+
+    <!-- Headline -->
+    <h1 class="font-display-tight text-[48px] md:text-[88px] lg:text-[104px] leading-[0.92] mt-5">
+      Train with people<br/>you trust.<br/>
+      <span class="text-accent">Built on AWS.</span>
+    </h1>
+    <p class="text-lg mt-6 max-w-2xl leading-relaxed" style="color: rgba(245,238,223,0.75)">
+      Two stakeholder briefings, one place. The connected-fitness app concept — and the AI-native AWS architecture that ships it.
+    </p>
+
+    <!-- Two cards -->
+    <div class="mt-12 grid md:grid-cols-2 gap-4">
+      <a href="walkthrough/" class="card rounded-3xl p-6 block group">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-accent">01 · APP DESIGN</div>
+        <div class="font-display-tight text-3xl md:text-4xl mt-3 leading-tight">Concept walkthrough</div>
+        <p class="text-[13px] md:text-sm mt-3 leading-relaxed" style="color: rgba(245,238,223,0.7)">
+          Click through the entire connected membership app — onboarding, classes, the live class with AI Form Vision, the Gang feed, Agent watch alerts, and your connected dashboard.
+        </p>
+        <ul class="mt-4 space-y-1 text-[11.5px]" style="color: rgba(245,238,223,0.6)">
+          <li>· 15 phone screens, fully clickable</li>
+          <li>· Live class TV mockup with pose detection</li>
+          <li>· Apple Watch + Wear OS Agent surfaces</li>
+        </ul>
+        <div class="mt-5 text-[12px] text-accent inline-flex items-center gap-1 font-bold">Open walkthrough <span aria-hidden>→</span></div>
+      </a>
+
+      <a href="architecture/" class="card rounded-3xl p-6 block group">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-accent">02 · CLOUD &amp; AI</div>
+        <div class="font-display-tight text-3xl md:text-4xl mt-3 leading-tight">AWS architecture</div>
+        <p class="text-[13px] md:text-sm mt-3 leading-relaxed" style="color: rgba(245,238,223,0.7)">
+          The system map, AI architecture (on-device vs Bedrock), three data-flow journeys, and a crawl/walk/run plan from MVP to a million MAU.
+        </p>
+        <ul class="mt-4 space-y-1 text-[11.5px]" style="color: rgba(245,238,223,0.6)">
+          <li>· 8 layers · ~40 AWS services called out</li>
+          <li>· On-device pose, Bedrock-side reasoning</li>
+          <li>· Three stages with explicit deferred work</li>
+        </ul>
+        <div class="mt-5 text-[12px] text-accent inline-flex items-center gap-1 font-bold">Open architecture <span aria-hidden>→</span></div>
+      </a>
+    </div>
+
+    <!-- Footer note -->
+    <div class="mt-14 flex flex-wrap items-center justify-between gap-4 text-[11px]" style="color: rgba(245,238,223,0.45)">
+      <div>Companion to <span class="font-mono">specs.md</span>. Concept design · subject to ADR review.</div>
+      <div class="font-mono">v1 · concept</div>
+    </div>
+  </div>
+</body>
+</html>
