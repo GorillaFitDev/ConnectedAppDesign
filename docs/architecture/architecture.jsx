@@ -182,7 +182,7 @@ const SystemMap = () => {
           <div>
             <SectionKicker number="01" title="The canonical system map"/>
             <h2 className="font-display-tight text-5xl md:text-6xl mt-2 leading-[0.95]">
-              How a tap on the<br/><span className="text-accent">phone reaches</span> a cloud.
+              Connected layers.
             </h2>
           </div>
           <p className="text-base text-bone-100/70 leading-relaxed">
@@ -355,7 +355,7 @@ const AIArchitecture = () => (
         <div>
           <SectionKicker number="02" title="AI architecture · the heart"/>
           <h2 className="font-display-tight text-5xl md:text-6xl mt-2 leading-[0.95]">
-            Pose on the device.<br/><span className="text-accent">Reasoning in Bedrock.</span>
+            Gorilla AI.
           </h2>
         </div>
         <p className="text-base text-bone-100/70 leading-relaxed">
@@ -588,11 +588,11 @@ const LayersDetail = () => {
           <div>
             <SectionKicker number="03" title="Layer by layer"/>
             <h2 className="font-display-tight text-5xl md:text-6xl mt-2 leading-[0.95]">
-              Every layer.<br/><span className="text-accent">Every service.</span>
+              Technoogy &amp; services.
             </h2>
           </div>
           <p className="text-base text-bone-100/70 leading-relaxed">
-            For each layer in the canonical map: what we picked, why, and the trade-offs we made. Concise on purpose. Each one is one ADR away from a deeper write-up.
+            For each layer in the canonical map: what we picked, why, and the trade-offs we made.
           </p>
         </div>
 
@@ -741,7 +741,7 @@ const DataFlows = () => {
           <div>
             <SectionKicker number="04" title="Data flows · how it actually moves"/>
             <h2 className="font-display-tight text-5xl md:text-6xl mt-2 leading-[0.95]">
-              Three journeys.<br/><span className="text-accent">One platform.</span>
+              Flows.
             </h2>
           </div>
           <p className="text-base text-bone-100/70 leading-relaxed">
@@ -835,7 +835,7 @@ const CrawlWalkRun = () => {
           <div>
             <SectionKicker number="05" title="Crawl · walk · run"/>
             <h2 className="font-display-tight text-5xl md:text-6xl mt-2 leading-[0.95]">
-              Don't scale<br/><span className="text-accent">what you haven't shipped.</span>
+              Scaling horizons.
             </h2>
           </div>
           <p className="text-base text-bone-100/70 leading-relaxed">
@@ -943,7 +943,7 @@ const Guardrails = () => {
           <div>
             <SectionKicker number="06" title="Guardrails · the non-negotiables"/>
             <h2 className="font-display-tight text-5xl md:text-6xl mt-2 leading-[0.95]">
-              Built right.<br/><span className="text-accent">From the first commit.</span>
+              Product development rigor.
             </h2>
           </div>
           <p className="text-base text-bone-100/70 leading-relaxed">
@@ -980,7 +980,7 @@ const Footer = () => (
     <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-6">
       <Wordmark/>
       <div className="text-[11px] text-bone-100/55 max-w-md text-right">
-        Companion to the <a href={WALKTHROUGH_HREF} className="text-accent hover:underline">app walkthrough</a>. Sourced from <span className="font-mono">specs.md</span> §5, §9. Concept design · subject to ADR review.
+        Companion to the <a href={WALKTHROUGH_HREF} className="text-accent hover:underline">app walkthrough</a>. Sourced from <span className="font-mono">specs.md</span> §5, §9. Concept design.
       </div>
     </div>
   </footer>
